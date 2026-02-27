@@ -4,6 +4,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Login from "./pages/Login";
+import AppLayout from "./components/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import MyTasks from "./pages/MyTasks";
+import ProjectDetail from "./pages/ProjectDetail";
+import ThinkingSpace from "./pages/ThinkingSpace";
+import Team from "./pages/Team";
+import Analytics from "./pages/Analytics";
+import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +26,17 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/app" element={<AppLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="tasks" element={<MyTasks />} />
+            <Route path="projects" element={<ProjectDetail />} />
+            <Route path="thinking" element={<ThinkingSpace />} />
+            <Route path="team" element={<Team />} />
+            <Route path="analytics" element={<Analytics />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
