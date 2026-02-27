@@ -1,4 +1,4 @@
-import { Home, CheckSquare, FolderOpen, Brain, Search, Settings, BarChart3, Users, Bell, Rocket } from "lucide-react";
+import { Home, CheckSquare, FolderOpen, Brain, Search, Settings, BarChart3, Users, Bell, Rocket, User } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -25,6 +25,7 @@ const secondaryItems = [
   { title: "Team", url: "/app/team", icon: Users },
   { title: "Analytics", url: "/app/analytics", icon: BarChart3 },
   { title: "Notifications", url: "/app/notifications", icon: Bell },
+  { title: "Profile", url: "/app/profile", icon: User },
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
 
