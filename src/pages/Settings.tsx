@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import { User, Globe, Users, Bell, CreditCard, Plug, Eye, EyeOff } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 
@@ -25,6 +26,7 @@ const integrations = [
 ];
 
 const Settings = () => {
+  const { profile } = useAuth();
   const [activeTab, setActiveTab] = useState("Profile");
   const [showCurrentPw, setShowCurrentPw] = useState(false);
   const [showNewPw, setShowNewPw] = useState(false);
@@ -32,6 +34,10 @@ const Settings = () => {
   const [emailNotif, setEmailNotif] = useState(true);
   const [pushNotif, setPushNotif] = useState(true);
   const [inAppAlerts, setInAppAlerts] = useState(false);
+
+  if (!profile) {
+    return <p>Loading…</p>;
+  }
 
   return (
     <div className="max-w-5xl mx-auto animate-fade-up">
@@ -75,16 +81,16 @@ const Settings = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-mono tracking-[0.15em] text-muted-foreground mb-1.5 uppercase">Full Name</label>
-                  <input defaultValue="Arjun Patel" className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+                  <input defaultValue={profile.full_name} className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-mono tracking-[0.15em] text-muted-foreground mb-1.5 uppercase">Email Address</label>
-                  <input defaultValue="arjun@shipit.io" className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+                  <input defaultValue={profile.email} readOnly className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
                 </div>
               </div>
               <div className="max-w-[calc(50%-0.5rem)]">
                 <label className="block text-[10px] font-mono tracking-[0.15em] text-muted-foreground mb-1.5 uppercase">Role</label>
-                <input defaultValue="Product Lead" className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+                <input defaultValue={profile.role} readOnly className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
               </div>
               <button className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">Save Changes</button>
 

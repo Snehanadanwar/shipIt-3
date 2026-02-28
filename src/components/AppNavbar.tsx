@@ -1,6 +1,8 @@
 import { Search, Bell, ChevronDown } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 interface AppNavbarProps {
   onSearchClick: () => void;
@@ -8,6 +10,15 @@ interface AppNavbarProps {
 
 const AppNavbar = ({ onSearchClick }: AppNavbarProps) => {
   const [avatarOpen, setAvatarOpen] = useState(false);
+  const { user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await signOut();
+    navigate("/login");
+  };
+
+  const initials = profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || "?";
 
   return (
     <header className="h-14 border-b border-border flex items-center px-4 gap-4 shrink-0 bg-background/50 backdrop-blur-sm">
@@ -27,19 +38,38 @@ const AppNavbar = ({ onSearchClick }: AppNavbarProps) => {
 
         <div className="relative">
           <button onClick={() => setAvatarOpen(!avatarOpen)} className="flex items-center gap-2 hover:bg-secondary p-1 pr-2 rounded transition-colors">
-            <div className="w-7 h-7 rounded bg-primary/20 flex items-center justify-center text-xs font-semibold text-primary">A</div>
-            <ChevronDown className="h-3 w-3 text-muted-foreground" />
+            <div className="w-7 h-7 rounded bg-primary/20 flex items-center justify-center text-xs font-semibold text-primary">{initials}</div>
           </button>
 
           {avatarOpen && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setAvatarOpen(false)} />
               <div className="absolute right-0 top-full mt-1 w-48 bg-popover border border-border rounded-lg shadow-lg z-50 py-1 animate-fade-up">
-                {["Profile", "My Tasks", "Appearance", "Logout"].map(item => (
-                  <button key={item} className="w-full px-3 py-2 text-sm text-left text-popover-foreground hover:bg-secondary transition-colors">
-                    {item}
-                  </button>
-                ))}
+                <button
+                  className="w-full px-3 py-2 text-sm text-left text-popover-foreground hover:bg-secondary transition-colors"
+                  onClick={() => navigate(profile ? "/app/profile" : "/login")}
+                >
+                  Profile
+                </button>
+                <button
+                  className="w-full px-3 py-2 text-sm text-left text-popover-foreground hover:bg-secondary transition-colors"
+                  onClick={() => navigate("/app/tasks")}
+                >
+                  My Tasks
+                </button>
+                <button
+                  className="w-full px-3 py-2 text-sm text-left text-popover-foreground hover:bg-secondary transition-colors"
+                  onClick={() => navigate("/app/settings")}
+                >
+                  Settings
+                </button>
+                <div className="border-t border-border my-1" />
+                <button
+                  className="w-full px-3 py-2 text-sm text-left text-popover-foreground hover:bg-secondary transition-colors"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </button>
               </div>
             </>
           )}

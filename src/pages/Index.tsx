@@ -1,5 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowRight, Lightbulb, ClipboardList, Layout, Users, AlertCircle, BarChart3, Rocket, Target, ChevronRight } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const features = [
   { icon: Lightbulb, title: "Thinking Space", desc: "A distraction-free writing area to dump raw ideas. No structure needed — just think out loud and convert to a project when ready.", glow: "glow-purple" },
@@ -18,6 +20,16 @@ const steps = [
 ];
 
 const Index = () => {
+  const { user, profile, loading } = useAuth();
+  const navigate = useNavigate();
+
+  // if user already signed in, send them to their dashboard
+  useEffect(() => {
+    if (!loading && user && profile) {
+      navigate(profile.role === "builder" ? "/app" : "/investor");
+    }
+  }, [user, profile, loading, navigate]);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
